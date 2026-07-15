@@ -1,0 +1,55 @@
+
+/* -----------------------------------
+   1. H1の下線（編集・閲覧 両対応）
+----------------------------------- */
+.markdown-rendered h1,
+.cm-editor .cm-header-1,
+.cm-editor .HyperMD-header-1,
+span.cm-header.cm-header-1 {
+    color: rgba(0, 128, 96, 0.6) !important;
+    border-bottom: 2px solid rgba(0, 128, 96, 0.4) !important;
+    padding-bottom: 0.1em !important;
+    width: 100% !important;
+    margin-bottom: 0.6em !important;
+}
+
+/* -----------------------------------
+   2. H2の背景（編集・閲覧 両対応）
+----------------------------------- */
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+    background-color: rgba(168, 168, 168, 0.3) !important;
+    padding: 0.2em 0.6em !important;
+    padding-bottom: 0.3em !important;
+    border-radius: 4px !important;
+    margin-bottom: 0.5em !important;
+}
+
+/* -----------------------------------
+   3. H3の背景（編集・閲覧 両対応）
+----------------------------------- */
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 {
+    background-color: rgba(168, 168, 168, 0.1) !important;
+    padding: 0.2em 0.5em !important;
+    border-radius: 4px !important;
+    margin-bottom: 0.3em !important;
+}
+
+/* -----------------------------------
+   4. 罫線(---)の強調（編集・閲覧 両対応）
+----------------------------------- */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+    border: none !important;
+    border-top: 1px solid rgba(168, 168, 168, 0.8) !important;
+    opacity: 1 !important;
+    margin: 1.5em 0 !important;
+}
+
+/* ノートを左右に分割したときの縦境界線 */
+.workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
+    border-color: #bbbbbb !important;
+    width: 1px !important;
+}
+

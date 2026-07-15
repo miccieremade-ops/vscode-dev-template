@@ -1,0 +1,289 @@
+
+/* ノート本文の横幅を広げる */
+body {
+    --file-line-width: 1200px;
+}
+/* Live Previewで最終段落が選択できなくなる問題を回避 */
+html body .markdown-source-view.mod-cm6
+.cm-content > .cm-line {
+    margin-bottom: 0 !important;
+}
+/* ファイル名を上部に固定 */
+.markdown-source-view.mod-cm6 .cm-sizer > .inline-title,
+.markdown-preview-view .inline-title {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+
+    margin: 0 !important;
+    padding: 0 0 12px !important;
+    background-color: var(--background-primary);
+}
+
+/* タイトルより上の隙間を背景色で塞ぐ */
+.markdown-source-view.mod-cm6 .cm-sizer > .inline-title::before,
+.markdown-preview-view .inline-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 32px;
+    background-color: var(--background-primary);
+    pointer-events: none;
+}
+.markdown-source-view.mod-cm6,
+.markdown-preview-view {
+    --sticky-title-bg: rgb(32, 53, 50); /* 暗い緑灰色 */
+    --sticky-title-bg: rgb(36, 65, 61); /* 少し明るい青緑 */
+    --sticky-title-bg: rgb(29, 45, 42); /* 黒に近い控えめな緑 */
+    --sticky-title-bg: rgb(24, 59, 61); /* やや青寄りの濃いティール */
+    --sticky-title-bg: rgb(48, 54, 52); /* 緑味を弱めたニュートラル */
+    --sticky-title-bg: rgb(57, 47, 42); /* 暗めのブラウン */
+    --sticky-title-bg: rgb(45, 38, 35); /* さらに暗い */
+    --sticky-title-bg: rgb(63, 45, 40); /* 赤みのあるダークブラウン */
+    --sticky-title-bg: rgb(62, 52, 43); /* 黄みのある落ち着いたブラウン */
+
+    --sticky-title-bg: rgb(54, 49, 46); /* グレー寄りで控えめ */
+    --sticky-title-bg: rgb(36, 65, 61); /* 少し明るい青緑 */
+    --sticky-title-bg: rgb(48, 58, 52); /* 緑味を弱めたニュートラル 改 */
+
+}
+.markdown-source-view.mod-cm6 .cm-sizer > .inline-title,
+.markdown-preview-view .inline-title {
+    background-color: var(--sticky-title-bg) !important;
+}
+.markdown-source-view.mod-cm6 .cm-sizer > .inline-title::before,
+.markdown-preview-view .inline-title::before {
+    background-color: var(--sticky-title-bg) !important;
+}
+/* 下側の角 */
+.markdown-source-view.mod-cm6 .inline-title,
+.markdown-preview-view .inline-title {
+    border-radius: 0 0 8px 8px !important;
+}
+/* 上側の角 */
+.markdown-source-view.mod-cm6 .inline-title::before,
+.markdown-preview-view .inline-title::before {
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* -----------------------------------
+   1. H1の下線（編集・閲覧 両対応）
+----------------------------------- */
+
+/* H1の文字色 */
+.markdown-preview-view.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 .cm-header-1 {
+    color: rgba(0, 160, 120, 1);
+    color: rgba(0, 180, 135, 0.8) !important;
+    text-shadow: none !important;
+}
+
+/* H1の下線 */
+.markdown-preview-view.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+    border-bottom: 1px solid rgb(0, 180, 135, 0.8) !important;
+    padding-bottom: 0.1em !important;
+}
+
+/* 閲覧ビューのH1サイズをObsidian標準変数に合わせる */
+.markdown-preview-view.markdown-rendered h1 {
+    font-size: var(--h1-size) !important;
+    line-height: var(--h1-line-height) !important;
+}
+
+/* 編集ビュー：H1の直後がH2の場合だけ隙間を入れる */
+.markdown-source-view.mod-cm6
+.cm-line.HyperMD-header-1 + .cm-line.HyperMD-header-2 {
+    margin-top: 1em !important;
+}
+
+
+/* -----------------------------------
+   2. H2の背景（編集・閲覧 両対応）
+----------------------------------- */
+
+.markdown-preview-view.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+    background-color: rgba(168, 168, 168, 0.3) !important;
+    padding: 0.2em 0.6em !important;
+    padding-bottom: 0.3em !important;
+    border-radius: 4px !important;
+    margin-bottom: 0.5em !important;
+}
+
+/* 閲覧ビュー：H1ブロックの直後がH2ブロックの場合 */
+.markdown-preview-view.markdown-rendered
+.el-h1 + .el-h2 {
+    margin-top: 1em !important;
+}
+/* -----------------------------------
+   3. H3の背景（編集・閲覧 両対応）
+----------------------------------- */
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 {
+    background-color: rgba(168, 168, 168, 0.15) !important;
+    padding: 0.2em 0.5em !important;
+    border-radius: 4px !important;
+    margin-bottom: 0.3em !important;
+}
+
+/* -----------------------------------
+   4. 罫線(---)の強調（編集・閲覧 両対応）
+----------------------------------- */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+    border: none !important;
+    border-top: 1px solid rgba(187, 187, 187, 0.4) !important;
+    opacity: 1 !important;
+    margin: 1.5em 0 !important;
+}
+/* ノートを左右に分割したときの縦境界線 */
+.workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
+    border-color: rgba(187, 187, 187, 0.4) !important;
+    width: 1px !important;
+}
+.markdown-rendered code,
+.cm-inline-code {
+    font-size: 1em !important;
+}
+
+/* =========================================
+   ダークモード：表を見やすくする
+   閲覧ビュー・編集ビュー両対応
+========================================= */
+
+/* 表全体 */
+.theme-dark .markdown-rendered table,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #222222;
+    color: #dddddd;
+}
+
+/* ヘッダー */
+.theme-dark .markdown-rendered table thead th,
+.theme-dark .markdown-source-view.mod-cm6
+.cm-table-widget table thead th {
+    background: #2a2000 !important;
+    color: #f2f2f2 !important;
+    border: 1px solid #666666 !important;
+}
+
+/* 通常セル */
+.theme-dark .markdown-rendered td,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget td {
+    background-color: #282828;
+    color: #dddddd;
+    border: 1px solid #555555;
+    padding: 8px 12px;
+}
+
+/* 偶数行 */
+.theme-dark .markdown-rendered tbody tr:nth-child(even) td,
+.theme-dark .markdown-source-view.mod-cm6
+    .cm-table-widget tbody tr:nth-child(even) td {
+    background-color: #303030;
+}
+
+/* マウスを乗せた行 */
+.theme-dark .markdown-rendered tbody tr:hover td,
+.theme-dark .markdown-source-view.mod-cm6
+    .cm-table-widget tbody tr:hover td {
+    background-color: #3b3b3b;
+}
+
+/* 表内のリンク */
+.theme-dark .markdown-rendered table a,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table a {
+    color: #9fc7c0;
+}
+
+/* 文字選択時の背景色 */
+.theme-dark ::selection {
+    background-color: rgba(0, 128, 96, 0.45);
+/*    color: #ffffff; */
+}
+
+/* 閲覧ビュー */
+.theme-dark .cm-content ::selection,
+.theme-dark .markdown-rendered ::selection {
+    background-color: rgba(0, 168, 128, 0.15);
+}
+
+/*
+#1F2924 → 高級ホテルのロビー
+#18211D → 深夜の針葉樹林
+#121916 → 黒にしか見えないが、光が当たると緑
+#25302A
+*/
+
+/* 左右サイドバー */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.workspace-leaf-content,
+.nav-folder,
+.nav-files-container,
+.workspace-tab-container {
+    background-color: #18211D !important;
+}
+
+/* タブヘッダ */
+.workspace-tab-header-container {
+    background-color: #25302A !important;
+}
+
+/* ホバー */
+.nav-file-title:hover,
+.nav-folder-title:hover {
+    background-color: #2E3A34 !important;
+}
+
+/* 選択中 */
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+    background-color: #405047 !important;
+    color: #ffffff !important;
+}
+
+/* 文字・アイコン */
+.nav-file-title,
+.nav-folder-title,
+.nav-file-title-content,
+.nav-folder-title-content,
+.nav-folder-collapse-indicator,
+.nav-file svg,
+.nav-folder svg {
+    color: #D2D8D4 !important;
+}
+/* =====================================
+   左リボン（最左のアイコン列）
+===================================== */
+.workspace-ribbon {
+    background-color: #25302A !important;
+}
+
+/* リボンのアイコン */
+.workspace-ribbon .clickable-icon {
+    color: #C8D0CB !important;
+}
+
+/* ホバー */
+.workspace-ribbon .clickable-icon:hover {
+    background-color: #2E3A34 !important;
+}
+
+/* 選択中 */
+.workspace-ribbon .side-dock-ribbon-action.is-active {
+    background-color: #405047 !important;
+}
+
+/* リボンとサイドバーの境界線 */
+.workspace-ribbon.mod-left::after,
+.workspace-split.mod-left-split {
+    border-color: #223029 !important;
+}
+
